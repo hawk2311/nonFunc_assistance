@@ -3,7 +3,8 @@
 perf:
 
 commands:
-- compile C code: gcc -o edge edgeBare.c -lm
+- compile C code with Debug Information: gcc -g edgeBare.c -o edge -lm
+(- compile C code: gcc -o edge edgeBare.c -lm)
 - compile with riscv: riscv64-unknown-elf-gcc edgeBare.c -o edgeBare -lm
 - create record: perf record ./edge (-g flag can bea added)
 - call report: perf report
@@ -23,6 +24,8 @@ valgrind:
 commands:
 - using valgrind: valgrind --tool=<tool> ./edge
 - tools can be: memcheck, cachegrind, callgrind, lackey (and more)
+
+- using callgrind as tool with flags for more infomation: valgrind --tool=callgrind --dump-instr=yes --collect-jumps=yes ./edge 
 
 - kcachegrind callgrind.out.<pid>
 
